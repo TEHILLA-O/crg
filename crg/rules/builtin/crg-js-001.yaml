@@ -1,0 +1,22 @@
+id: CRG-JS-001
+title: JavaScript eval or Function constructor
+description: Dynamic evaluation in JS/TS is equivalent to executing untrusted code.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.2.4
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.jsx"
+  - "**/*.tsx"
+forbidden_regex:
+  - "\\beval\\s*\\("
+  - "\\bnew Function\\s*\\("
+remediation: Parse JSON with JSON.parse and avoid dynamic function bodies.
+enabled: true

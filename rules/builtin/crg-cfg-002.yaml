@@ -1,0 +1,23 @@
+id: CRG-CFG-002
+title: Secret material in configuration files
+description: Configuration committed to git must not contain live secrets.
+severity: high
+category: config
+frameworks:
+  owasp_asvs:
+    - V14.3.3
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) confidentiality
+globs:
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.json"
+  - "**/*.toml"
+  - "**/*.ini"
+  - "**/*.env"
+forbidden_regex:
+  - "(?i)(password|secret|api_key|token)\\s*[:=]\\s*['\\\"]?[^'\\\"\\s]{8,}"
+remediation: Reference secrets by environment variable name only.
+enabled: true

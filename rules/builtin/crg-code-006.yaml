@@ -1,0 +1,23 @@
+id: CRG-CODE-006
+title: Weak hash algorithm
+description: MD5 and SHA-1 are unsuitable for security-sensitive hashing.
+severity: medium
+category: crypto
+frameworks:
+  owasp_asvs:
+    - V6.2.1
+    - V6.2.5
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) encryption of personal data
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+forbidden_regex:
+  - "hashlib\\.(md5|sha1)\\s*\\("
+  - "createHash\\(\\s*['\\\"]md5['\\\"]"
+  - "createHash\\(\\s*['\\\"]sha1['\\\"]"
+remediation: Use SHA-256 for integrity and Argon2/bcrypt for passwords.
+enabled: true

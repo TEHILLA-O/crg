@@ -1,0 +1,20 @@
+id: CRG-DEP-003
+title: Known risky Python package
+description: Unmaintained crypto packages should be replaced.
+severity: high
+category: dependency
+frameworks:
+  owasp_asvs:
+    - V6.2.1
+    - V14.2.1
+  uk_cyber_essentials:
+    - Security update management
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) encryption
+globs:
+  - "**/requirements*.txt"
+  - "**/pyproject.toml"
+forbidden_regex:
+  - "(?i)\\bpycrypto\\b"
+remediation: Replace pycrypto with cryptography or pycryptodome.
+enabled: true

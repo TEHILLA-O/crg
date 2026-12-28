@@ -1,0 +1,22 @@
+id: CRG-CODE-004
+title: Raw SQL string construction
+description: SQL built with concatenation or interpolation is injection-prone.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.3.4
+    - V5.3.5
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+forbidden_regex:
+  - "(?i)(execute|query)\\(\\s*f['\\\"].*(SELECT|INSERT|UPDATE|DELETE)"
+  - "(?i)(execute|query)\\([^)]*\\+"
+remediation: Use bound parameters for every query.
+enabled: true

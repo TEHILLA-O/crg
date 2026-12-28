@@ -1,0 +1,27 @@
+id: CRG-SEC-001
+title: Hardcoded secret or API key
+description: Credential-like literals must not live in source or config.
+severity: high
+category: secret
+frameworks:
+  owasp_asvs:
+    - V2.10.4
+    - V14.3.3
+  uk_cyber_essentials:
+    - Secure configuration
+    - User access control
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) confidentiality
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.json"
+  - "**/*.env"
+  - "**/*.toml"
+forbidden_regex:
+  - "(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\\\"][^'\\\"]{12,}['\\\"]"
+remediation: Load secrets from the environment or a secret manager.
+enabled: true

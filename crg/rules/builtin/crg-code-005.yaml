@@ -1,0 +1,23 @@
+id: CRG-CODE-005
+title: TLS verification disabled
+description: Disabling certificate checks exposes traffic to interception.
+severity: high
+category: crypto
+frameworks:
+  owasp_asvs:
+    - V9.1.1
+    - V9.2.1
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) encryption in transit
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+forbidden_regex:
+  - "verify\\s*=\\s*False"
+  - "rejectUnauthorized\\s*:\\s*false"
+  - "NODE_TLS_REJECT_UNAUTHORIZED"
+remediation: Leave TLS verification enabled and trust the platform CA bundle.
+enabled: true
