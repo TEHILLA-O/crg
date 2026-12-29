@@ -1,0 +1,21 @@
+id: CRG-DOCKER-002
+title: Unpinned container base image
+description: Floating tags make builds irreproducible and delay patch visibility.
+severity: medium
+category: docker
+frameworks:
+  owasp_asvs:
+    - V14.2.1
+  uk_cyber_essentials:
+    - Security update management
+  uk_gdpr_article_32:
+    - Art. 32(1)(d) testing
+globs:
+  - "**/Dockerfile"
+  - "**/Dockerfile.*"
+  - "**/*.dockerfile"
+forbidden_regex:
+  - "(?im)^\\s*FROM\\s+\\S+:latest\\b"
+  - "(?im)^\\s*FROM\\s+[^\\s:@]+(?:\\s|$)"
+remediation: Pin FROM to a version tag and digest.
+enabled: true

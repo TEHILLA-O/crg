@@ -1,0 +1,18 @@
+id: CRG-CODE-003
+title: Unsafe yaml.load
+description: yaml.load without SafeLoader can instantiate arbitrary Python objects.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.5.2
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.py"
+forbidden_regex:
+  - "yaml\\.load\\([^)]*\\)"
+remediation: Replace yaml.load with yaml.safe_load.
+enabled: true

@@ -1,0 +1,22 @@
+id: CRG-WEB-003
+title: Unsafe DOM HTML assignment
+description: innerHTML and document.write can turn untrusted strings into markup.
+severity: medium
+category: web
+frameworks:
+  owasp_asvs:
+    - V5.3.3
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.jsx"
+  - "**/*.tsx"
+forbidden_regex:
+  - "\\.innerHTML\\s*="
+  - "document\\.write\\s*\\("
+remediation: Use textContent or a sanitizing renderer.
+enabled: true

@@ -1,0 +1,21 @@
+id: CRG-CODE-007
+title: Shell invocation with interpolation
+description: shell=True or interpolated child-process commands enable command injection.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.3.8
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+forbidden_regex:
+  - "shell\\s*=\\s*True"
+  - "execSync\\s*\\(\\s*`"
+remediation: Pass argument arrays and keep the shell disabled.
+enabled: true

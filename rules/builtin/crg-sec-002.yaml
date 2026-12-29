@@ -1,0 +1,19 @@
+id: CRG-SEC-002
+title: Private key material in source
+description: PEM private keys must never be committed.
+severity: critical
+category: secret
+frameworks:
+  owasp_asvs:
+    - V6.4.1
+    - V14.3.3
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) encryption of personal data
+globs:
+  - "**/*"
+forbidden_regex:
+  - "BEGIN (?:RSA |OPENSSH |EC |DSA )?PRIVATE KEY"
+remediation: Remove the key, rotate it, and load keys from a protected store.
+enabled: true

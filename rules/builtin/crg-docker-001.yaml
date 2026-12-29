@@ -1,0 +1,24 @@
+id: CRG-DOCKER-001
+title: Container runs as root
+description: Images should drop to an unprivileged USER.
+severity: high
+category: docker
+frameworks:
+  owasp_asvs:
+    - V1.14.4
+    - V14.1.3
+  uk_cyber_essentials:
+    - User access control
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/Dockerfile"
+  - "**/Dockerfile.*"
+  - "**/*.dockerfile"
+forbidden_regex:
+  - "(?im)^\\s*USER\\s+(root|0)\\s*$"
+required_regex:
+  - "(?im)^\\s*USER\\s+(?!root\\b)(?!0\\b)\\S+"
+remediation: Add a non-root USER instruction before CMD.
+enabled: true

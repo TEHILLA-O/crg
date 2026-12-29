@@ -1,0 +1,23 @@
+id: CRG-CFG-001
+title: Debug mode enabled
+description: Debug flags leak internals and interactive consoles.
+severity: medium
+category: config
+frameworks:
+  owasp_asvs:
+    - V14.3.2
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) confidentiality
+globs:
+  - "**/*.py"
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.json"
+  - "**/*.env"
+forbidden_regex:
+  - "(?i)\\bDEBUG\\s*[:=]\\s*(true|1)"
+  - "app\\.debug\\s*=\\s*True"
+remediation: Default debug to false and enable it only in local profiles.
+enabled: true

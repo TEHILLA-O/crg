@@ -1,0 +1,23 @@
+id: CRG-AUTH-006
+title: Session cookie missing Secure or HttpOnly
+description: Session cookies should be marked Secure and HttpOnly.
+severity: medium
+category: web
+frameworks:
+  owasp_asvs:
+    - V3.4.1
+    - V3.4.2
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(a) confidentiality
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+forbidden_regex:
+  - "httponly\\s*=\\s*False"
+  - "httpOnly\\s*:\\s*false"
+  - "secure\\s*=\\s*False"
+remediation: Set Secure, HttpOnly, and SameSite on session cookies.
+enabled: true

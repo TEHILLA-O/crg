@@ -1,0 +1,19 @@
+id: CRG-DEP-002
+title: Unpinned npm dependency
+description: Caret and wildcard npm ranges drift without review.
+severity: medium
+category: dependency
+frameworks:
+  owasp_asvs:
+    - V14.2.1
+  uk_cyber_essentials:
+    - Security update management
+  uk_gdpr_article_32:
+    - Art. 32(1)(d) testing
+globs:
+  - "**/package.json"
+forbidden_regex:
+  - "\"[^\"]+\"\\s*:\\s*\"[\\^~*]"
+  - "\"[^\"]+\"\\s*:\\s*\"latest\""
+remediation: Pin exact versions and commit the lockfile.
+enabled: true

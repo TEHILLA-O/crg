@@ -1,0 +1,23 @@
+id: CRG-WEB-002
+title: Missing HTTP security headers
+description: Browser-facing apps should set HSTS, nosniff, frame, and CSP headers.
+severity: medium
+category: web
+frameworks:
+  owasp_asvs:
+    - V14.4.3
+    - V14.4.4
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) confidentiality
+globs:
+  - "**/app.py"
+  - "**/main.py"
+  - "**/server.js"
+  - "**/server.ts"
+  - "**/index.js"
+required_regex:
+  - "Strict-Transport-Security|X-Content-Type-Options|helmet\\(|secure_headers|Talisman"
+remediation: Add security-header middleware on every HTTP response.
+enabled: true

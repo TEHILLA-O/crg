@@ -1,0 +1,21 @@
+id: CRG-CFG-003
+title: Wildcard bind on all interfaces in sample configs
+description: Development servers bound to 0.0.0.0 without auth expand exposure.
+severity: low
+category: config
+frameworks:
+  owasp_asvs:
+    - V1.14.4
+  uk_cyber_essentials:
+    - Firewalls
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) confidentiality
+globs:
+  - "**/*.py"
+  - "**/*.yml"
+  - "**/*.yaml"
+  - "**/*.env"
+forbidden_regex:
+  - "host\\s*[:=]\\s*['\\\"]0\\.0\\.0\\.0['\\\"]"
+remediation: Bind to localhost in development and put production services behind authenticated ingress.
+enabled: true

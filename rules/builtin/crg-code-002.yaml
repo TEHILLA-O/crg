@@ -1,0 +1,22 @@
+id: CRG-CODE-002
+title: Insecure deserialization
+description: pickle and unsafe YAML loaders can execute attacker-controlled objects.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.5.2
+    - V1.5.2
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.py"
+forbidden_ast:
+  - pickle.loads
+  - pickle.load
+  - yaml.unsafe_load
+  - marshal.loads
+remediation: Use yaml.safe_load or JSON with schema validation.
+enabled: true

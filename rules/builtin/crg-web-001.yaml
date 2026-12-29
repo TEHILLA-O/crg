@@ -1,0 +1,24 @@
+id: CRG-WEB-001
+title: Permissive CORS wildcard
+description: Allowing every origin weakens browser isolation for authenticated APIs.
+severity: high
+category: web
+frameworks:
+  owasp_asvs:
+    - V14.5.3
+  uk_cyber_essentials:
+    - Secure configuration
+    - Firewalls
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) confidentiality
+globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.json"
+forbidden_regex:
+  - "allow_origins\\s*=\\s*\\[[^\\]]*['\\\"]\\*['\\\"]"
+  - "Access-Control-Allow-Origin['\\\"]?\\s*[:=]\\s*['\\\"]\\*['\\\"]"
+  - "origin\\s*:\\s*['\\\"]\\*['\\\"]"
+remediation: Allow-list trusted origins explicitly.
+enabled: true

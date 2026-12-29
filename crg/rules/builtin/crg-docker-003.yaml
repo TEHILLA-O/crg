@@ -1,0 +1,19 @@
+id: CRG-DOCKER-003
+title: Remote ADD in Dockerfile
+description: ADD from a URL skips content verification typical of COPY.
+severity: low
+category: docker
+frameworks:
+  owasp_asvs:
+    - V14.2.5
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/Dockerfile"
+  - "**/Dockerfile.*"
+forbidden_regex:
+  - "(?im)^\\s*ADD\\s+https?://"
+remediation: Download artefacts in CI and COPY them into the image.
+enabled: true

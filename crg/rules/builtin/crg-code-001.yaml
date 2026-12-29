@@ -1,0 +1,20 @@
+id: CRG-CODE-001
+title: Unsafe eval or exec
+description: Dynamic evaluation of strings can execute untrusted input.
+severity: high
+category: code
+frameworks:
+  owasp_asvs:
+    - V5.2.4
+    - V5.5.2
+  uk_cyber_essentials:
+    - Secure configuration
+  uk_gdpr_article_32:
+    - Art. 32(1)(b) integrity
+globs:
+  - "**/*.py"
+forbidden_ast:
+  - eval
+  - exec
+remediation: Use ast.literal_eval or an explicit dispatch table.
+enabled: true

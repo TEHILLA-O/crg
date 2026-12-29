@@ -1,0 +1,19 @@
+id: CRG-DEP-001
+title: Unpinned Python dependency
+description: Unpinned requirements make the production SBOM unverifiable.
+severity: medium
+category: dependency
+frameworks:
+  owasp_asvs:
+    - V14.2.1
+    - V14.2.2
+  uk_cyber_essentials:
+    - Security update management
+  uk_gdpr_article_32:
+    - Art. 32(1)(d) testing
+globs:
+  - "**/requirements*.txt"
+forbidden_regex:
+  - "(?m)^\\s*[A-Za-z0-9_.\\-]+\\s*(?:\\[[^\\]]+\\])?\\s*(?:$|[><~!]=|[><])"
+remediation: Pin each dependency with == and use hashes in CI.
+enabled: true
